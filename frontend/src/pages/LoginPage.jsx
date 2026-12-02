@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Feather, Eye, EyeOff, Lock, Mail, AlertCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
 export default function LoginPage() {
   const [searchParams] = useSearchParams();
   const redirectPath = searchParams.get('redirect') || '/dashboard';
   const navigate = useNavigate();
   const { login } = useAuth();
-
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -21,17 +19,14 @@ export default function LoginPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     if (errorMessage) setErrorMessage('');
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.email || !formData.password) {
       setErrorMessage('Please provide both email and password.');
       return;
     }
-
     setIsLoading(true);
     setErrorMessage('');
-
     try {
       const data = await login(formData.email.trim(), formData.password);
       if (data.success) {
@@ -53,7 +48,6 @@ export default function LoginPage() {
     setFormData({ email, password });
     setErrorMessage('');
   };
-
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8 bg-white dark:bg-night-850 p-8 sm:p-10 rounded-3xl border border-stone-200/90 dark:border-night-700 shadow-sm">
@@ -74,7 +68,6 @@ export default function LoginPage() {
             Enter your credentials to publish and manage articles.
           </p>
         </div>
-
         {/* Demo Fast-Fill Bar for Evaluation / Professor */}
         <div className="bg-paper-100 dark:bg-night-800 rounded-2xl p-4 border border-stone-200/80 dark:border-night-700 space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-800 dark:text-night-200">
@@ -188,7 +181,6 @@ export default function LoginPage() {
             Create an author account
           </Link>
         </p>
-      </div>
-    </div>
+      </div></div>
   );
 }

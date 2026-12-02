@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Feather, ArrowLeft } from 'lucide-react';
-
 export default function NotFoundPage() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center py-16 px-4 text-center">
@@ -15,9 +14,11 @@ export default function NotFoundPage() {
         <h1 className="font-serif font-bold text-3xl text-ink-900">
           Page Not Found
         </h1>
+
         <p className="text-xs sm:text-sm text-ink-600 leading-relaxed">
           The essay or dashboard route you are looking for has been moved, removed, or never existed in the ink archive.
         </p>
+        
         <div className="pt-4">
           <Link
             to="/"

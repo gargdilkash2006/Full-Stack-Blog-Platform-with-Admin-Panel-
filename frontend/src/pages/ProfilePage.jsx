@@ -12,7 +12,6 @@ import {
   Camera
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
 const SAMPLE_AVATARS = [
   {
     id: 'avatar-1',
@@ -65,27 +64,19 @@ const SAMPLE_AVATARS = [
     url: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=400&q=80'
   }
 ];
-
 export default function ProfilePage() {
   const { user, updateUser } = useAuth();
   const fileInputRef = useRef(null);
-
-  // Initial avatar selection
   const [selectedAvatarUrl, setSelectedAvatarUrl] = useState(user?.avatarUrl || '');
   const [bio, setBio] = useState(user?.bio || '');
   const [name, setName] = useState(user?.name || '');
-
-  // File upload state
   const [selectedFile, setSelectedFile] = useState(null);
   const [filePreview, setFilePreview] = useState(null);
-
-  // Status feedback
   const [activeTab, setActiveTab] = useState('gallery'); // 'gallery' | 'upload'
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
 
-  // Handle sample avatar click
   const handleSelectSample = (url) => {
     setSelectedAvatarUrl(url);
     setSelectedFile(null);
@@ -94,7 +85,6 @@ export default function ProfilePage() {
     setSuccessMessage('');
   };
 
-  // Handle local file selection
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -476,6 +466,7 @@ export default function ProfilePage() {
                     <span>Save Changes</span>
                   </>
                 )}
+                
               </button>
             </div>
           </div>

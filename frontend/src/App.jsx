@@ -1,11 +1,7 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-
-// Layouts
 import MainLayout from './layouts/MainLayout';
 import DashboardLayout from './layouts/DashboardLayout';
-
-// Public Pages
 import HomePage from './pages/HomePage';
 import ExplorePage from './pages/ExplorePage';
 import PostDetailPage from './pages/PostDetailPage';
@@ -14,16 +10,11 @@ import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import BookmarksPage from './pages/BookmarksPage';
 import NotFoundPage from './pages/NotFoundPage';
-
-// Author & Admin Dashboard Pages
 import DashboardOverview from './pages/dashboard/DashboardOverview';
 import MyPosts from './pages/dashboard/MyPosts';
 import PostEditor from './pages/dashboard/PostEditor';
 import AdminPanel from './pages/dashboard/AdminPanel';
-
-// Route Protection
 import ProtectedRoute from './components/ProtectedRoute';
-
 export default function App() {
   return (
     <Routes>

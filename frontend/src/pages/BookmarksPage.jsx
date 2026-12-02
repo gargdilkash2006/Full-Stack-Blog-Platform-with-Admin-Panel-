@@ -3,11 +3,9 @@ import { Bookmark, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { postService } from '../services/postService';
 import ArticleCard from '../components/ArticleCard';
-
 export default function BookmarksPage() {
   const [bookmarks, setBookmarks] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-
   useEffect(() => {
     const fetchBookmarks = async () => {
       try {
@@ -77,7 +75,5 @@ export default function BookmarksPage() {
             </Link>
           </div>
         )}
-      </div>
-    </div>
-  );
-}
+      </div> </div>
+  ); }

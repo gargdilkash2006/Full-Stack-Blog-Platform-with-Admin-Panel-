@@ -10,7 +10,6 @@ const requireAuth = async (req, res, next) => {
         message: 'Authentication required. Please log in.'
       });
     }
-
     const token = authHeader.split(' ')[1];
     if (!token) {
       return res.status(401).json({
@@ -23,7 +22,6 @@ const requireAuth = async (req, res, next) => {
       token,
       process.env.JWT_SECRET || 'inkspire_super_secret_jwt_key_2026_ce1_secure'
     );
-
     const user = await User.findById(decoded.id).select('-passwordHash');
     if (!user) {
       return res.status(401).json({
@@ -31,7 +29,6 @@ const requireAuth = async (req, res, next) => {
         message: 'Account not found or session has expired.'
       });
     }
-
     req.user = user;
     next();
   } catch (error) {
@@ -68,7 +65,6 @@ const optionalAuth = async (req, res, next) => {
   }
   next();
 };
-
 module.exports = {
   requireAuth,
   optionalAuth

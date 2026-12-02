@@ -1,5 +1,4 @@
 const { body } = require('express-validator');
-
 const createPostValidator = [
   body('title')
     .trim()
@@ -23,7 +22,6 @@ const createPostValidator = [
       return true;
     })
 ];
-
 const updatePostValidator = [
   body('title')
     .optional()
@@ -40,7 +38,6 @@ const updatePostValidator = [
     .optional()
     .isIn(['draft', 'scheduled', 'published']).withMessage('Status must be draft, scheduled, or published')
 ];
-
 module.exports = {
   createPostValidator,
   updatePostValidator

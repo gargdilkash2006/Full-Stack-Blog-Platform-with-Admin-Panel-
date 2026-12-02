@@ -18,7 +18,6 @@ const POPULAR_TAGS = [
   'Leadership',
   'Focus'
 ];
-
 export default function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -40,8 +39,6 @@ export default function ExplorePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState(null);
-
-  // Sync state when URL params change
   useEffect(() => {
     const qSearch = searchParams.get('search') || '';
     const qCategory = searchParams.get('category') || 'All';
@@ -50,7 +47,6 @@ export default function ExplorePage() {
     setSearchInput(qSearch);
     setActiveCategory(qCategory);
     setActiveTag(qTag);
-
     fetchPosts({
       page: 1,
       category: qCategory === 'All' ? '' : qCategory,
@@ -66,7 +62,6 @@ export default function ExplorePage() {
       setIsLoading(true);
     }
     setError(null);
-
     try {
       const data = await postService.getPosts({
         page,
@@ -75,7 +70,6 @@ export default function ExplorePage() {
         tag,
         search
       });
-
       if (data.success) {
         if (append) {
           setPosts((prev) => [...prev, ...data.posts]);
@@ -314,7 +308,6 @@ export default function ExplorePage() {
             )}
           </>
         ) : (
-          /* Empty State */
           <div className="text-center py-20 bg-white dark:bg-night-800 rounded-2xl border border-stone-200 dark:border-night-700 p-8 max-w-xl mx-auto shadow-xs">
             <BookOpen className="w-12 h-12 text-ink-300 dark:text-night-500 mx-auto mb-4" />
             <h3 className="font-serif text-xl font-bold text-ink-900 dark:text-night-100 mb-2">

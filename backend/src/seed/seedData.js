@@ -24,7 +24,6 @@ const usersData = [
     avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80'
   }
 ];
-
 const postsData = [
   {
     title: 'The Architecture of Modern Distributed Systems: Lessons from High-Throughput Pipelines',
@@ -61,7 +60,6 @@ function routeEventToPartition(key, totalPartitions) {
 > "A well-architected distributed pipeline does not eliminate failures; it makes failure modes observable, predictable, and gracefully degradable."
 
 ### 2. Event Sourcing and Replayability
-
 Instead of storing current state, event-driven architectures append immutable state transitions into an append-only log. This unlocks:
 
 - **Auditability**: Complete temporal replay of how every state was reached.
@@ -69,7 +67,6 @@ Instead of storing current state, event-driven architectures append immutable st
 - **Schema Evolution**: Avro or Protocol Buffers allow contract changes without breaking legacy consumers.
 
 ### 3. Practical Takeaways for System Designers
-
 1. Always define explicit idempotency keys on write endpoints to prevent duplicate processing during network retries.
 2. Rely on backpressure mechanisms rather than unbounded in-memory queues.
 3. Treat network partitions as normal operational reality rather than anomalous catastrophe.`

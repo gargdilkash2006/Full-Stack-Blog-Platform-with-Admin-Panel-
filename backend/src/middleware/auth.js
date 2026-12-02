@@ -1,9 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-/**
- * Protect routes by requiring a valid Bearer JWT in the Authorization header.
- */
 const requireAuth = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
@@ -51,10 +48,6 @@ const requireAuth = async (req, res, next) => {
   }
 };
 
-/**
- * Optional authentication: attaches user to req.user if a valid token is provided,
- * but does not block unauthenticated requests.
- */
 const optionalAuth = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
@@ -72,7 +65,6 @@ const optionalAuth = async (req, res, next) => {
       }
     }
   } catch (err) {
-    // Silently continue for optional auth
   }
   next();
 };

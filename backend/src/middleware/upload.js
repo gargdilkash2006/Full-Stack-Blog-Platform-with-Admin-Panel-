@@ -2,7 +2,6 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 
-// Configure storage directory for user profile avatars
 const uploadDir = path.join(__dirname, '../../uploads/avatars');
 
 if (!fs.existsSync(uploadDir)) {

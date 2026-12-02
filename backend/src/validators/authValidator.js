@@ -1,5 +1,4 @@
 const { body } = require('express-validator');
-
 const registerValidator = [
   body('name')
     .trim()
@@ -25,7 +24,6 @@ const registerValidator = [
       return true;
     })
 ];
-
 const loginValidator = [
   body('email')
     .trim()

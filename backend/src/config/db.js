@@ -1,9 +1,4 @@
 const mongoose = require('mongoose');
-
-/**
- * Connect to MongoDB instance using Mongoose.
- * Uses environment variable MONGODB_URI with local fallback.
- */
 const connectDB = async () => {
   try {
     const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/inkspire';
@@ -19,5 +14,4 @@ const connectDB = async () => {
     }
   }
 };
-
 module.exports = connectDB;

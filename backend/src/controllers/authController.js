@@ -15,9 +15,9 @@ const generateToken = (userId) => {
 };
 
 /**
- * @route   POST /api/auth/register
- * @desc    Register a new reader or author
- * @access  Public
+ * @route   
+ * @desc 
+ * @access  
  */
 const register = async (req, res, next) => {
   try {
@@ -31,11 +31,10 @@ const register = async (req, res, next) => {
       });
     }
 
-    // Hash password with bcrypt
     const salt = await bcrypt.genSalt(10);
     const passwordHash = await bcrypt.hash(password, salt);
 
-    // Clients cannot self-assign 'admin'
+
     const assignedRole = role === 'reader' ? 'reader' : 'author';
 
     const user = await User.create({
@@ -61,9 +60,9 @@ const register = async (req, res, next) => {
 };
 
 /**
- * @route   POST /api/auth/login
- * @desc    Authenticate user and get JWT
- * @access  Public
+ * @route 
+ * @desc    
+ * @access  
  */
 const login = async (req, res, next) => {
   try {
@@ -99,9 +98,9 @@ const login = async (req, res, next) => {
 };
 
 /**
- * @route   GET /api/auth/me
- * @desc    Get currently logged-in user profile
- * @access  Private
+ * @route 
+ * @desc    
+ * @access  
  */
 const getMe = async (req, res, next) => {
   try {
@@ -123,9 +122,9 @@ const getMe = async (req, res, next) => {
 };
 
 /**
- * @route   PUT /api/auth/profile
- * @desc    Update current user profile info
- * @access  Private
+ * @route   
+ * @desc    
+ * @access 
  */
 const updateProfile = async (req, res, next) => {
   try {
@@ -157,8 +156,8 @@ const updateProfile = async (req, res, next) => {
 
 /**
  * @route   POST /api/auth/avatar
- * @desc    Upload user profile avatar image
- * @access  Private
+ * @desc    
+ * @access  
  */
 const uploadAvatarImage = async (req, res, next) => {
   try {

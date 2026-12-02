@@ -1,5 +1,4 @@
 const slugifyLib = require('slugify');
-
 /**
  * Clean and format a string into a URL-friendly slug
  * @param {string} text - Title or raw string
@@ -14,7 +13,6 @@ function createBaseSlug(text) {
     remove: /[*+~.()'"!:@]/g
   }) || 'untitled-post';
 }
-
 /**
  * Ensures slug is unique in MongoDB Post collection.
  * If slug exists, appends incremental numeric suffix: 'my-post-1', 'my-post-2'
@@ -27,7 +25,6 @@ async function generateUniqueSlug(PostModel, rawSlugOrTitle, currentPostId = nul
   const baseSlug = createBaseSlug(rawSlugOrTitle);
   let candidateSlug = baseSlug;
   let counter = 1;
-
   while (true) {
     const query = { slug: candidateSlug };
     if (currentPostId) {

@@ -2,9 +2,9 @@ const Post = require('../models/Post');
 const { generateUniqueSlug } = require('../utils/slugify');
 
 /**
- * @route   GET /api/posts
- * @desc    Get paginated published blog posts with optional filters (search, category, tag)
- * @access  Public
+ * @route  
+ * @desc    
+ * @access  
  */
 const getPosts = async (req, res, next) => {
   try {
@@ -14,20 +14,16 @@ const getPosts = async (req, res, next) => {
 
     const { category, tag, search } = req.query;
 
-    // By default, public queries only return published articles
     const query = { status: 'published' };
 
-    // Filter by category
     if (category && category !== 'All' && category !== 'all') {
       query.categories = { $regex: new RegExp(`^${category}$`, 'i') };
     }
 
-    // Filter by tag
     if (tag) {
       query.tags = { $regex: new RegExp(`^${tag}$`, 'i') };
     }
 
-    // Keyword search in title and excerpt
     if (search && search.trim()) {
       const sanitizedSearch = search.trim();
       query.$or = [
@@ -65,9 +61,9 @@ const getPosts = async (req, res, next) => {
 };
 
 /**
- * @route   GET /api/posts/featured
- * @desc    Get top featured articles for landing hero
- * @access  Public
+ * @route   
+ * @desc    
+ * @access  
  */
 const getFeaturedPosts = async (req, res, next) => {
   try {
@@ -87,9 +83,9 @@ const getFeaturedPosts = async (req, res, next) => {
 };
 
 /**
- * @route   GET /api/posts/:slug
- * @desc    Get a single post by slug, increment view count safely
- * @access  Public (optional auth for drafts or like status check)
+ * @route  
+ * @desc   
+ * @access  
  */
 const getPostBySlug = async (req, res, next) => {
   try {
@@ -105,7 +101,6 @@ const getPostBySlug = async (req, res, next) => {
       });
     }
 
-    // If draft, only author or admin can view
     if (post.status === 'draft') {
       const isAuthor = req.user && post.authorId && post.authorId._id.toString() === req.user._id.toString();
       const isAdmin = req.user && req.user.role === 'admin';
@@ -117,12 +112,10 @@ const getPostBySlug = async (req, res, next) => {
         });
       }
     } else {
-      // Increment view count atomically only for published posts
       await Post.updateOne({ _id: post._id }, { $inc: { views: 1 } });
       post.views += 1;
     }
 
-    // Related posts in same category (up to 3)
     const relatedPosts = await Post.find({
       status: 'published',
       _id: { $ne: post._id },
@@ -135,7 +128,6 @@ const getPostBySlug = async (req, res, next) => {
 
     const postData = post.toJSON();
 
-    // Check if current user has liked this post
     if (req.user && post.likes) {
       postData.isLiked = post.likes.some(
         likeId => likeId.toString() === req.user._id.toString()
@@ -282,7 +274,6 @@ const updatePost = async (req, res, next) => {
       });
     }
 
-    // Ownership check: only author or admin can update
     const isOwner = post.authorId.toString() === req.user._id.toString();
     const isAdmin = req.user.role === 'admin';
 
@@ -443,9 +434,9 @@ const toggleLikePost = async (req, res, next) => {
 };
 
 /**
- * @route   POST /api/posts/:id/bookmark
- * @desc    Toggle bookmark for current user
- * @access  Private
+ * @route 
+ * @desc    
+ * @access
  */
 const toggleBookmarkPost = async (req, res, next) => {
   try {

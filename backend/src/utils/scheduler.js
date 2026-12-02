@@ -1,5 +1,4 @@
 const Post = require('../models/Post');
-
 /**
  * Checks for any scheduled posts whose scheduledFor date has arrived
  * and transitions them to 'published'.
@@ -11,7 +10,6 @@ const checkScheduledPosts = async () => {
       status: 'scheduled',
       scheduledFor: { $lte: now }
     });
-
     if (scheduledPosts.length > 0) {
       for (const post of scheduledPosts) {
         post.status = 'published';
@@ -24,7 +22,6 @@ const checkScheduledPosts = async () => {
     console.error('[Scheduler Error] Failed checking scheduled posts:', error.message);
   }
 };
-
 /**
  * Initializes the background scheduler (runs check every 30 seconds)
  */

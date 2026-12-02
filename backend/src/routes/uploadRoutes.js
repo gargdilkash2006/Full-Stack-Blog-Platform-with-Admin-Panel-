@@ -3,7 +3,6 @@ const router = express.Router();
 const uploadMedia = require('../middleware/uploadMedia');
 const { requireAuth } = require('../middleware/auth');
 const { requireRole } = require('../middleware/role');
-
 /**
  * @route   POST /api/uploads/image
  * @desc    Upload an article cover or markdown inline image
@@ -22,12 +21,10 @@ router.post(
           message: 'No image file provided.'
         });
       }
-
       // Generate accessible URL
       const host = req.get('host');
       const protocol = req.protocol;
       const imageUrl = `${protocol}://${host}/uploads/media/${req.file.filename}`;
-
       return res.status(200).json({
         success: true,
         message: 'Image uploaded successfully.',

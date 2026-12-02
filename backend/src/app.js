@@ -3,15 +3,12 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const errorHandler = require('./middleware/errorHandler');
-
 const authRoutes = require('./routes/authRoutes');
 const postRoutes = require('./routes/postRoutes');
 const commentRoutes = require('./routes/commentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
-
 const app = express();
-
 // Serve static uploads (avatars & article media)
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 

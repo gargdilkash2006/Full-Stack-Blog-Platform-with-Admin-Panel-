@@ -1,6 +1,4 @@
-/**
- * Formats an ISO date into a readable editorial format (e.g., 'Oct 22, 2026')
- */
+
 export function formatDate(dateString) {
   if (!dateString) return 'Unpublished';
   const date = new Date(dateString);
@@ -12,10 +10,6 @@ export function formatDate(dateString) {
     year: 'numeric'
   }).format(date);
 }
-
-/**
- * Calculates estimated reading time in minutes based on ~200 words/min
- */
 export function estimateReadingTime(content) {
   if (!content) return 1;
   const wordCount = content.trim().split(/\s+/).length;

@@ -3,9 +3,9 @@ const Post = require('../models/Post');
 const Comment = require('../models/Comment');
 
 /**
- * @route   GET /api/admin/overview
- * @desc    Get aggregate platform metrics
- * @access  Private (Admin only)
+ * @route   
+ * @desc    
+ * @access  
  */
 const getPlatformOverview = async (req, res, next) => {
   try {
@@ -120,9 +120,9 @@ const getAllUsers = async (req, res, next) => {
 };
 
 /**
- * @route   PATCH /api/admin/users/:id/role
- * @desc    Update a user's role (reader, author, admin)
- * @access  Private (Admin only)
+ * @route   
+ * @desc    
+ * @access  
  */
 const updateUserRole = async (req, res, next) => {
   try {
@@ -136,7 +136,6 @@ const updateUserRole = async (req, res, next) => {
       });
     }
 
-    // Prevent admin from removing their own admin status accidentally
     if (req.user._id.toString() === id && role !== 'admin') {
       return res.status(400).json({
         success: false,
@@ -168,9 +167,9 @@ const updateUserRole = async (req, res, next) => {
 };
 
 /**
- * @route   PATCH /api/admin/users/:id/status
- * @desc    Toggle user account active/suspended status
- * @access  Private (Admin only)
+ * @route
+ * @desc    
+ * @access  
  */
 const toggleUserStatus = async (req, res, next) => {
   try {
@@ -205,9 +204,9 @@ const toggleUserStatus = async (req, res, next) => {
 };
 
 /**
- * @route   GET /api/admin/posts
- * @desc    Get all posts across all authors with moderation capabilities
- * @access  Private (Admin only)
+ * @route   
+ * @desc    
+ * @access  
  */
 const getAllPostsAdmin = async (req, res, next) => {
   try {
@@ -358,5 +357,4 @@ module.exports = {
   getAllPostsAdmin,
   toggleFeaturePost,
   getAllCommentsAdmin,
-  toggleApproveComment
-};
+  toggleApproveComment };

@@ -6,8 +6,6 @@ const api = axios.create({
     'Content-Type': 'application/json'
   }
 });
-
-// Request Interceptor: Attach JWT Bearer Token if available
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('inkspire_token');
@@ -20,7 +18,6 @@ api.interceptors.request.use(
     return Promise.reject(error);
   }
 );
-
 // Response Interceptor: Handle token expiry
 api.interceptors.response.use(
   (response) => response,
@@ -35,5 +32,4 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
 export default api;

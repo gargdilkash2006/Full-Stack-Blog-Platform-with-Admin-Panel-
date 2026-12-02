@@ -1,9 +1,9 @@
 const Comment = require('../models/Comment');
 
 /**
- * @route   GET /api/posts/:id/comments
- * @desc    Get comments for a given post
- * @access  Public
+ * @route   
+ * @desc    
+ * @access 
  */
 const getCommentsByPost = async (req, res, next) => {
   try {
@@ -14,7 +14,7 @@ const getCommentsByPost = async (req, res, next) => {
       .sort({ createdAt: 1 })
       .lean();
 
-    // Organize into threaded hierarchy: top-level comments with replies array
+
     const commentMap = {};
     const topLevelComments = [];
 
@@ -31,7 +31,6 @@ const getCommentsByPost = async (req, res, next) => {
       }
     });
 
-    // Most recent root comments first
     topLevelComments.reverse();
 
     res.status(200).json({
@@ -44,9 +43,9 @@ const getCommentsByPost = async (req, res, next) => {
 };
 
 /**
- * @route   POST /api/comments
- * @desc    Add a comment to a post
- * @access  Private (reader, author, admin)
+ * @route   
+ * @desc    
+ * @access  
  */
 const addComment = async (req, res, next) => {
   try {
@@ -80,9 +79,9 @@ const addComment = async (req, res, next) => {
 };
 
 /**
- * @route   DELETE /api/comments/:id
- * @desc    Delete a comment (comment author or admin)
- * @access  Private
+ * @route 
+ * @desc    
+ * @access  
  */
 const deleteComment = async (req, res, next) => {
   try {

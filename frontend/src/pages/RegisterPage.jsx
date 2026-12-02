@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Feather, Eye, EyeOff, Lock, Mail, User, AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
 export default function RegisterPage() {
   const [searchParams] = useSearchParams();
   const redirectPath = searchParams.get('redirect') || '/dashboard';
   const navigate = useNavigate();
   const { register } = useAuth();
-
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,7 +22,6 @@ export default function RegisterPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     if (errorMessage) setErrorMessage('');
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -42,7 +39,6 @@ export default function RegisterPage() {
       setErrorMessage('Passwords do not match. Please re-enter.');
       return;
     }
-
     setIsLoading(true);
     setErrorMessage('');
 
@@ -53,7 +49,6 @@ export default function RegisterPage() {
         password: formData.password,
         role: formData.role
       });
-
       if (data.success) {
         navigate(redirectPath, { replace: true });
       } else {
@@ -67,7 +62,6 @@ export default function RegisterPage() {
       setIsLoading(false);
     }
   };
-
   return (
     <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-6 bg-white dark:bg-night-850 p-8 sm:p-10 rounded-3xl border border-stone-200/90 dark:border-night-700 shadow-sm">
@@ -246,7 +240,6 @@ export default function RegisterPage() {
             )}
           </button>
         </form>
-
         {/* Footer Link */}
         <p className="text-center text-xs text-ink-500 dark:text-night-400">
           Already have an account?{' '}

@@ -2,9 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 
-// Configure storage directory for article images / covers
 const mediaUploadDir = path.join(__dirname, '../../uploads/media');
-
 if (!fs.existsSync(mediaUploadDir)) {
   fs.mkdirSync(mediaUploadDir, { recursive: true });
 }
@@ -26,13 +24,12 @@ const fileFilter = (req, file, cb) => {
     cb(null, true);
   } else {
     cb(new Error('Only JPG, JPEG, PNG, WebP, and GIF images are supported.'), false);
-  }
-};
+  }};
 
 const uploadMedia = multer({
   storage,
   limits: {
-    fileSize: 10 * 1024 * 1024 // 10 MB limit for article covers & media
+    fileSize: 10 * 1024 * 1024 
   },
   fileFilter
 });
